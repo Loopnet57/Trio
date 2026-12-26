@@ -117,6 +117,7 @@ jobs:
       - name: Validate Match-Secrets
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
+          
         run: |
           # Ensure that gh exit codes are handled when output is piped.
           set -o pipefail
@@ -230,7 +231,7 @@ jobs:
   build:
     name: Build
     needs: [check_status]
-    runs-on: xcode-27
+    runs-on: xcode-26
     permissions:
       contents: write
     outputs:
